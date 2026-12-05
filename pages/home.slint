@@ -1,0 +1,29 @@
+import { Theme } from "../theme.slint";
+import { AutoConnecting } from "../components/home/auto_connecting.slint";
+export component Home {
+
+    HorizontalLayout {
+        GridLayout {
+            padding: 15px;
+            spacing: 10px;
+            Row {
+
+                Rectangle {
+                    padding: 5px;
+                    height: 400px;
+                    width: 50%;
+                    border-radius: Theme.radius-sm;
+                    background: Theme.bg-card;
+                }
+
+                Rectangle {
+                    height: 400px;
+                    width: 50%;
+                    border-radius: Theme.radius-sm;
+                    background: Theme.bg-card;
+                    AutoConnecting { }
+                }
+            }
+        }
+    }
+}

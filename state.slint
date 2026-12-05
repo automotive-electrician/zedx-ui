@@ -1,0 +1,20 @@
+export enum Page { home, parameters, dashboard, diagnostics, book, ai, setting, about_us }
+export enum ConnectionState { disconnected, connecting, connected }
+
+export global AppState {
+    in-out property <Page> page: Page.home;
+}
+
+export global Connection {
+    in-out property <ConnectionState> status: ConnectionState.disconnected;
+
+    in property <[string]> adapters: ["CANable (SLCAN)", "ELM327", "OpenPort", "شبیه‌ساز (vcan0)"];
+    in-out property <int> adapter-index: 0;
+
+    in property <[string]> ports;
+    in-out property <int> port-index: 0;
+
+    callback connect-requested();
+    callback disconnect-requested();
+    callback refresh-ports();
+}

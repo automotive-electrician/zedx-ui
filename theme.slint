@@ -1,0 +1,55 @@
+// Lato italic font
+import "./assets/fonts/Lato/Lato-Italic.ttf";
+import "./assets/fonts/Lato/Lato-ThinItalic.ttf";
+import "./assets/fonts/Lato/Lato-LightItalic.ttf";
+import "./assets/fonts/Lato/Lato-BoldItalic.ttf";
+import "./assets/fonts/Lato/Lato-BlackItalic.ttf";
+
+// Vazir farsi font
+import "./assets/fonts/Vazir/Vazirmatn-FD-NL-Thin.ttf";
+import "./assets/fonts/Vazir/Vazirmatn-FD-NL-Light.ttf";
+import "./assets/fonts/Vazir/Vazirmatn-FD-NL-Regular.ttf";
+import "./assets/fonts/Vazir/Vazirmatn-FD-NL-Medium.ttf";
+import "./assets/fonts/Vazir/Vazirmatn-FD-NL-SemiBold.ttf";
+import "./assets/fonts/Vazir/Vazirmatn-FD-NL-ExtraLight.ttf";
+import "./assets/fonts/Vazir/Vazirmatn-FD-NL-ExtraBold.ttf";
+import "./assets/fonts/Vazir/Vazirmatn-FD-NL-Bold.ttf";
+import "./assets/fonts/Vazir/Vazirmatn-FD-NL-Black.ttf";
+
+// Agbalumo font
+import "./assets/fonts/Agbalumo/Agbalumo.ttf";
+
+export global Theme {
+    // Fonts
+    out property <string> vazir: "Vazirmatn FD NL";
+    out property <string> lato: "Lato";
+    out property <string> agbalumo: "Agbalumo";
+
+    // سطوح و پس‌زمینه‌ها (تاریک با ته‌مایه خاکستری تیره و هماهنگ با سبز)
+    out property <color> bg-primary: #12181b;
+    out property <color> bg-secondary: #0c1013;
+    out property <color> bg-card: #182226;
+    out property <color> bg-hover: #222f35;
+
+    // خطوط کادر و مرزها
+    out property <color> border: #25353d;
+    out property <color> border-focus: #34d399;
+
+    // متون و تایپوگرافی
+    out property <color> text-primary: #e6edf3;
+    out property <color> text-secondary: #8fa3ad;
+    out property <color> text-muted: #596b75;
+
+    // رنگ شاخص و کلیدی (سبز ملایم، باطراوت و حرفه‌ای)
+    out property <color> accent: #34d399;
+    out property <color> accent-hover: #4ade80;
+    out property <color> accent-soft: #34d39926;
+
+    // رنگ‌های وضعیت در دیاگ
+    out property <color> status-ok: #34d399;
+    out property <color> status-warning: #fbbf24;
+    out property <color> status-danger: #f87171;
+
+    out property <length> radius: 12px;
+    out property <length> radius-sm: 8px;
+}
