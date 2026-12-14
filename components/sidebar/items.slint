@@ -4,16 +4,28 @@ export component SidebarItem {
     in property <string> label;
     in property <bool> active;
     callback clicked();
+    height: 37px;
 
     Rectangle {
         width: 37px;
         height: 37px;
-        border-radius: Theme.radius;
+        background: root.active ? Theme.bg-secondary : Theme.accent;
+        animate background {
+            duration: 700ms;
+            easing: ease-in-out;
+        }
+        border-radius: root.active ? 14px : ta.has-hover ? 14px : 8px;
+        animate border-radius {
+            duration: 250ms;
+            easing: ease-in-back;
+        }
+        border-width: 1.5px;
+        border-color: Theme.bg-primary;
         Image {
             source: root.icon;
-            colorize: root.active ? Theme.text-primary : Theme.text-secondary;
-            width: 26px;
-            height: 26px;
+            colorize: root.active ? Theme.accent : ta.has-hover ? Theme.bg-primary : Theme.bg-primary;
+            width: 23px;
+            height: 23px;
         }
     }
 
@@ -24,30 +36,26 @@ export component SidebarItem {
     }
 
     Rectangle {
-        x: ta.has-hover ? -110px : -95px;
-        y: 0px;
+        x: parent.width + 6px;
         height: 26px;
-        width: 105px;
+        width: 115px;
         opacity: ta.has-hover ? 1 : 0;
-        border-width: 1.5px;
+        border-width: 1px;
         border-color: Theme.border;
         border-radius: Theme.radius-sm;
-        background: Theme.bg-secondary;
+        background: Theme.bg-card;
 
         animate opacity {
             duration: 200ms;
             easing: ease-in-out;
         }
 
-        animate x {
-            duration: 200ms;
-            easing: ease-out;
-        }
-
         Text {
             text: root.label;
-            font-size: 12px;
-            font-weight: 500;
+            horizontal-alignment: center;
+            vertical-alignment: center;
+            font-size: 14px;
+            font-weight: 400;
             color: Theme.text-primary;
         }
     }
