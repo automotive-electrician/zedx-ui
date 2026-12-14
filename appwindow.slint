@@ -21,35 +21,29 @@ export component MainWindow inherits Window {
     // min-width: 1200px;
     // min-height: 800px;
     background: Theme.bg-primary;
-    default-font-family: Theme.vazir;
+    default-font-family: Theme.lato;
 
     HorizontalLayout {
-        VerticalLayout {
-            horizontal-stretch: 1;
+        Sidebar {
+            horizontal-stretch: 0;
+        }
 
-            Navbar { }
+        VerticalLayout {
 
             ScrollView {
                 vertical-stretch: 1;
-
                 VerticalLayout {
                     alignment: start;
-
                     if AppState.page == Page.home: Home { }
                     if AppState.page == Page.parameters: Parameters { }
                     if AppState.page == Page.dashboard: Dashboard { }
                     if AppState.page == Page.diagnostics: Diagnostics { }
                     if AppState.page == Page.book: Book { }
                     if AppState.page == Page.ai: Ai { }
-
                     if AppState.page == Page.about_us: AboutUs { }
                     if AppState.page == Page.setting: Setting { }
                 }
             }
-        }
-
-        Sidebar {
-            horizontal-stretch: 0;
         }
     }
 }
