@@ -1,7 +1,6 @@
 import { Theme } from "theme.slint";
 import { AppState, Page } from "state.slint";
 import { Sidebar } from "components/sidebar/sidebar.slint";
-import { Navbar } from "components/navbar/navbar.slint";
 
 // import Pages
 import { Home } from "pages/home.slint";
@@ -17,18 +16,13 @@ import { ScrollView } from "std-widgets.slint";
 
 export { AppState, Page }
 export component MainWindow inherits Window {
-    title: "ZedX";
-    // min-width: 1200px;
-    // min-height: 800px;
+    title: "زدکس";
+    min-width: 1200px;
+    min-height: 800px;
     background: Theme.bg-primary;
-    default-font-family: Theme.lato;
+    default-font-family: Theme.vazir;
 
     HorizontalLayout {
-        Sidebar {
-            horizontal-stretch: 0;
-            z: 1;
-        }
-
         VerticalLayout {
             ScrollView {
                 vertical-stretch: 1;
@@ -44,6 +38,10 @@ export component MainWindow inherits Window {
                     if AppState.page == Page.setting: Setting { }
                 }
             }
+        }
+        Sidebar {
+            horizontal-stretch: 0;
+            z: 1;
         }
     }
 }

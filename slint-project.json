@@ -1,8 +1,4 @@
 {
-  "edition": "1.19.1",
-  "main": "ui/main.slint",
-  "include-paths": ["ui/shared"],
-  "library-paths": {
-    "widgets": "ui/widgets"
-  }
+  "edition": "1.19",
+  "main": "appwindow.slint"
 }

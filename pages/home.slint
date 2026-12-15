@@ -1,10 +1,19 @@
 import { Theme } from "../theme.slint";
-import { AutoConnecting } from "../components/home/auto_connecting.slint";
-
-component CellText inherits Text {
-    y: 8px;
-    x: 8px;
-    horizontal-alignment: left;
+component HomeCard inherits Rectangle {
+    in property <string> heading;
+    background: Theme.bg-card;
+    border-width: 1.5px;
+    border-color: Theme.border;
+    border-radius: 4px;
+    Text {
+        text: root.heading;
+        x: 8px;
+        y: 8px;
+        width: root.width - 16px;
+        horizontal-alignment: right;
+        font-size: 16px;
+        color: Theme.text-primary;
+    }
 }
 
 export component Home {
@@ -12,47 +21,13 @@ export component Home {
     VerticalLayout {
         padding: 10px;
         spacing: 5px;
-        Rectangle {
-            GridLayout {
-                Row {
-                    Rectangle {
-                        background: Theme.bg-card;
-                        border-width: 1.5px;
-                        border-color: Theme.border;
-                        border-radius: 4px;
-                        CellText {
-                            text: "Ali";
-                        }
-                    }
-                }
-            }
+        HomeCard {
+            heading: "وضعیت اتصال";
         }
-
-        Rectangle {
-            GridLayout {
-                spacing: 5px;
-                Row {
-                    Rectangle {
-                        background: Theme.bg-card;
-                        border-width: 1.5px;
-                        border-color: Theme.border;
-                        border-radius: 4px;
-                        CellText {
-                            text: "Ali";
-                        }
-                    }
-
-                    Rectangle {
-                        background: Theme.bg-card;
-                        border-width: 1.5px;
-                        border-color: Theme.border;
-                        border-radius: 4px;
-                        CellText {
-                            text: "Ali";
-                        }
-                    }
-                }
-            }
+        HorizontalLayout {
+            spacing: 5px;
+            HomeCard { heading: "عیب‌یابی"; }
+            HomeCard { heading: "پارامترهای زنده"; }
         }
     }
 }

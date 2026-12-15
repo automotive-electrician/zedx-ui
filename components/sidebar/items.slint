@@ -35,18 +35,19 @@ export component SidebarItem {
 
     Rectangle {
         opacity: ta.has-hover ? 1 : 0;
-        x: root.width - 2px + 6px * self.opacity;
+        x: -self.width + 2px - 6px * self.opacity;
         animate opacity {
             duration: 160ms;
             easing: ease-out;
         }
         y: (root.height - self.height) / 2;
-        width: label-text.preferred-width + 2 * self.border-width;
+        width: label-text.preferred-width + 16px;
         height: 27px;
         background: Theme.accent;
         border-radius: 6px;
         label-text := Text {
             text: root.label;
+            font-size: 14px;
             color: Theme.bg-primary;
             horizontal-alignment: center;
             vertical-alignment: center;
