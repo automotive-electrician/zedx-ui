@@ -14,42 +14,42 @@ export component Sidebar {
             padding-top: 20px;
             SidebarItem {
                 icon: @image-url("../../assets/svg/sidebar/home.svg");
-                label: "Home";
+                label: "   Home   ";
                 active: AppState.page == Page.home;
                 clicked => { AppState.page = Page.home }
             }
 
             SidebarItem {
                 icon: @image-url("../../assets/svg/sidebar/parameters.svg");
-                label: "Live Parameters";
+                label: "   Live Parameters   ";
                 active: AppState.page == Page.parameters;
                 clicked => { AppState.page = Page.parameters }
             }
 
             SidebarItem {
                 icon: @image-url("../../assets/svg/sidebar/chart.svg");
-                label: "Live Graph";
+                label: "   Live Graph   ";
                 active: AppState.page == Page.dashboard;
                 clicked => { AppState.page = Page.dashboard }
             }
 
             SidebarItem {
                 icon: @image-url("../../assets/svg/sidebar/error.svg");
-                label: "Diagnostics";
+                label: "   Diagnostics   ";
                 active: AppState.page == Page.diagnostics;
                 clicked => { AppState.page = Page.diagnostics }
             }
 
             SidebarItem {
                 icon: @image-url("../../assets/svg/sidebar/book.svg");
-                label: "Workshop Manual";
+                label: "   Workshop Manual   ";
                 active: AppState.page == Page.book;
                 clicked => { AppState.page = Page.book }
             }
 
             SidebarItem {
                 icon: @image-url("../../assets/svg/sidebar/ai.svg");
-                label: "AI Assistant";
+                label: "   AI Assistant   ";
                 active: AppState.page == Page.ai;
                 clicked => { AppState.page = Page.ai }
             }
@@ -62,25 +62,17 @@ export component Sidebar {
             padding-bottom: 14px;
             SidebarItem {
                 icon: @image-url("../../assets/svg/sidebar/about.svg");
-                label: "About Us";
+                label: "   About Us   ";
                 active: AppState.page == Page.about-us;
                 clicked => { AppState.page = Page.about-us }
             }
 
             SidebarItem {
                 icon: @image-url("../../assets/svg/sidebar/setting.svg");
-                label: "Setting";
+                label: "   Setting   ";
                 active: AppState.page == Page.setting;
                 clicked => { AppState.page = Page.setting }
             }
         }
     }
-
-    // Sidebar border line
-    // Rectangle {
-    //     x: parent.width - self.width;
-    //     height: parent.height;
-    //     width: 1px;
-    //     background: Theme.border;
-    // }
 }

@@ -1,3 +1,58 @@
 import { Theme } from "../theme.slint";
 import { AutoConnecting } from "../components/home/auto_connecting.slint";
-export component Home { }
+
+component CellText inherits Text {
+    y: 8px;
+    x: 8px;
+    horizontal-alignment: left;
+}
+
+export component Home {
+    height: 100%;
+    VerticalLayout {
+        padding: 10px;
+        spacing: 5px;
+        Rectangle {
+            GridLayout {
+                Row {
+                    Rectangle {
+                        background: Theme.bg-card;
+                        border-width: 1.5px;
+                        border-color: Theme.border;
+                        border-radius: 4px;
+                        CellText {
+                            text: "Ali";
+                        }
+                    }
+                }
+            }
+        }
+
+        Rectangle {
+            GridLayout {
+                spacing: 5px;
+                Row {
+                    Rectangle {
+                        background: Theme.bg-card;
+                        border-width: 1.5px;
+                        border-color: Theme.border;
+                        border-radius: 4px;
+                        CellText {
+                            text: "Ali";
+                        }
+                    }
+
+                    Rectangle {
+                        background: Theme.bg-card;
+                        border-width: 1.5px;
+                        border-color: Theme.border;
+                        border-radius: 4px;
+                        CellText {
+                            text: "Ali";
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
