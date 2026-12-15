@@ -1,0 +1,317 @@
+--- a/appwindow.slint
++++ b/appwindow.slint
+@@ -16,13 +16,18 @@
+ 
+ export { AppState, Page }
+ export component MainWindow inherits Window {
+-    title: "زدکس";
++    title: "ZedX";
+     min-width: 1200px;
+     min-height: 800px;
+     background: Theme.bg-primary;
+-    default-font-family: Theme.vazir;
++    default-font-family: Theme.fira-sans;
+ 
+     HorizontalLayout {
++        Sidebar {
++            horizontal-stretch: 0;
++            z: 1;
++        }
++
+         VerticalLayout {
+             ScrollView {
+                 vertical-stretch: 1;
+@@ -39,9 +44,5 @@
+                 }
+             }
+         }
+-        Sidebar {
+-            horizontal-stretch: 0;
+-            z: 1;
+-        }
+     }
+ }
+--- a/slint-project.json
++++ b/slint-project.json
+@@ -1,4 +1,8 @@
+ {
+-  "edition": "1.19",
+-  "main": "appwindow.slint"
++  "edition": "1.19.1",
++  "main": "ui/main.slint",
++  "include-paths": ["ui/shared"],
++  "library-paths": {
++    "widgets": "ui/widgets"
++  }
+ }
+--- a/components/home/auto_connecting.slint
++++ b/components/home/auto_connecting.slint
+@@ -1,8 +1,25 @@
+ export component AutoConnecting {
+     VerticalLayout {
+-        Text {
+-            text: "اتصال خودکار";
+-            horizontal-alignment: right;
++        Rectangle {
++            Text {
++                text: "Ali Mostafavi";
++                horizontal-alignment: end;
++            }
++
++            Text {
++                text: "Ali Modfdfstafavi";
++                horizontal-alignment: end;
++            }
++
++            Text {
++                text: "Ali Mostadfdfdffavi";
++                horizontal-alignment: end;
++            }
++
++            Text {
++                text: "Ali Mostafafdfdfvi";
++                horizontal-alignment: end;
++            }
+         }
+     }
+ }
+--- a/components/sidebar/items.slint
++++ b/components/sidebar/items.slint
+@@ -35,19 +35,18 @@
+ 
+     Rectangle {
+         opacity: ta.has-hover ? 1 : 0;
+-        x: -self.width + 2px - 6px * self.opacity;
++        x: root.width - 2px + 6px * self.opacity;
+         animate opacity {
+             duration: 160ms;
+             easing: ease-out;
+         }
+         y: (root.height - self.height) / 2;
+-        width: label-text.preferred-width + 16px;
++        width: label-text.preferred-width + 2 * self.border-width;
+         height: 27px;
+         background: Theme.accent;
+         border-radius: 6px;
+         label-text := Text {
+             text: root.label;
+-            font-size: 14px;
+             color: Theme.bg-primary;
+             horizontal-alignment: center;
+             vertical-alignment: center;
+--- a/components/sidebar/sidebar.slint
++++ b/components/sidebar/sidebar.slint
+@@ -14,42 +14,42 @@
+             padding-top: 20px;
+             SidebarItem {
+                 icon: @image-url("../../assets/svg/sidebar/home.svg");
+-                label: "خانه";
++                label: "   Home   ";
+                 active: AppState.page == Page.home;
+                 clicked => { AppState.page = Page.home }
+             }
+ 
+             SidebarItem {
+                 icon: @image-url("../../assets/svg/sidebar/parameters.svg");
+-                label: "پارامترهای زنده";
++                label: "   Live Parameters   ";
+                 active: AppState.page == Page.parameters;
+                 clicked => { AppState.page = Page.parameters }
+             }
+ 
+             SidebarItem {
+                 icon: @image-url("../../assets/svg/sidebar/chart.svg");
+-                label: "نمودار زنده";
++                label: "   Live Graph   ";
+                 active: AppState.page == Page.dashboard;
+                 clicked => { AppState.page = Page.dashboard }
+             }
+ 
+             SidebarItem {
+                 icon: @image-url("../../assets/svg/sidebar/error.svg");
+-                label: "عیب‌یابی";
++                label: "   Diagnostics   ";
+                 active: AppState.page == Page.diagnostics;
+                 clicked => { AppState.page = Page.diagnostics }
+             }
+ 
+             SidebarItem {
+                 icon: @image-url("../../assets/svg/sidebar/book.svg");
+-                label: "راهنمای تعمیرات";
++                label: "   Workshop Manual   ";
+                 active: AppState.page == Page.book;
+                 clicked => { AppState.page = Page.book }
+             }
+ 
+             SidebarItem {
+                 icon: @image-url("../../assets/svg/sidebar/ai.svg");
+-                label: "دستیار هوش مصنوعی";
++                label: "   AI Assistant   ";
+                 active: AppState.page == Page.ai;
+                 clicked => { AppState.page = Page.ai }
+             }
+@@ -62,14 +62,14 @@
+             padding-bottom: 14px;
+             SidebarItem {
+                 icon: @image-url("../../assets/svg/sidebar/about.svg");
+-                label: "دربارهٔ ما";
++                label: "   About Us   ";
+                 active: AppState.page == Page.about-us;
+                 clicked => { AppState.page = Page.about-us }
+             }
+ 
+             SidebarItem {
+                 icon: @image-url("../../assets/svg/sidebar/setting.svg");
+-                label: "تنظیمات";
++                label: "   Setting   ";
+                 active: AppState.page == Page.setting;
+                 clicked => { AppState.page = Page.setting }
+             }
+--- a/pages/diagnostics.slint
++++ b/pages/diagnostics.slint
+@@ -2,7 +2,7 @@
+ export component Diagnostics inherits Rectangle {
+ 
+     Text {
+-        text: "عیب‌یابی";
++        text: "عیب یابی";
+         color: Theme.text-primary;
+         font-size: 24px;
+         font-weight: 700;
+--- a/pages/dashboard.slint
++++ b/pages/dashboard.slint
+@@ -2,7 +2,7 @@
+ export component Dashboard inherits Rectangle {
+ 
+     Text {
+-        text: "نمودار زنده";
++        text: "نمودار";
+         color: Theme.text-primary;
+         font-size: 24px;
+         font-weight: 700;
+--- a/pages/ai.slint
++++ b/pages/ai.slint
+@@ -1,7 +1,7 @@
+ import { Theme } from "../theme.slint";
+ export component Ai inherits Rectangle {
+     Text {
+-        text: "دستیار هوش مصنوعی";
++        text: "هوش مصنوعی";
+         color: Theme.text-primary;
+         font-size: 24px;
+         font-weight: 700;
+--- a/pages/book.slint
++++ b/pages/book.slint
+@@ -1,7 +1,7 @@
+ import { Theme } from "../theme.slint";
+ export component Book inherits Rectangle {
+     Text {
+-        text: "راهنمای تعمیرات";
++        text: "کتابچه خودرو";
+         color: Theme.text-primary;
+         font-size: 24px;
+         font-weight: 700;
+--- a/pages/home.slint
++++ b/pages/home.slint
+@@ -1,19 +1,10 @@
+ import { Theme } from "../theme.slint";
+-component HomeCard inherits Rectangle {
+-    in property <string> heading;
+-    background: Theme.bg-card;
+-    border-width: 1.5px;
+-    border-color: Theme.border;
+-    border-radius: 4px;
+-    Text {
+-        text: root.heading;
+-        x: 8px;
+-        y: 8px;
+-        width: root.width - 16px;
+-        horizontal-alignment: right;
+-        font-size: 16px;
+-        color: Theme.text-primary;
+-    }
++import { AutoConnecting } from "../components/home/auto_connecting.slint";
++
++component CellText inherits Text {
++    y: 8px;
++    x: 8px;
++    horizontal-alignment: left;
+ }
+ 
+ export component Home {
+@@ -21,13 +12,47 @@
+     VerticalLayout {
+         padding: 10px;
+         spacing: 5px;
+-        HomeCard {
+-            heading: "وضعیت اتصال";
++        Rectangle {
++            GridLayout {
++                Row {
++                    Rectangle {
++                        background: Theme.bg-card;
++                        border-width: 1.5px;
++                        border-color: Theme.border;
++                        border-radius: 4px;
++                        CellText {
++                            text: "Ali";
++                        }
++                    }
++                }
++            }
+         }
+-        HorizontalLayout {
+-            spacing: 5px;
+-            HomeCard { heading: "عیب‌یابی"; }
+-            HomeCard { heading: "پارامترهای زنده"; }
++
++        Rectangle {
++            GridLayout {
++                spacing: 5px;
++                Row {
++                    Rectangle {
++                        background: Theme.bg-card;
++                        border-width: 1.5px;
++                        border-color: Theme.border;
++                        border-radius: 4px;
++                        CellText {
++                            text: "Ali";
++                        }
++                    }
++
++                    Rectangle {
++                        background: Theme.bg-card;
++                        border-width: 1.5px;
++                        border-color: Theme.border;
++                        border-radius: 4px;
++                        CellText {
++                            text: "Ali";
++                        }
++                    }
++                }
++            }
+         }
+     }
+ }
+--- a/pages/about_us.slint
++++ b/pages/about_us.slint
+@@ -1,7 +1,7 @@
+ import { Theme } from "../theme.slint";
+ export component AboutUs inherits Rectangle {
+     Text {
+-        text: "دربارهٔ ما";
++        text: "درباره ما";
+         color: Theme.text-primary;
+         font-size: 24px;
+         font-weight: 700;
+--- a/pages/parameters.slint
++++ b/pages/parameters.slint
+@@ -1,7 +1,7 @@
+ import { Theme } from "../theme.slint";
+ export component Parameters inherits Rectangle {
+     Text {
+-        text: "پارامترهای زنده";
++        text: "داده ها";
+         color: Theme.text-primary;
+         font-size: 24px;
+         font-weight: 700;
