@@ -25,30 +25,61 @@ import "./assets/fonts/Rye/Rye-Regular.ttf";
 
 export global Theme {
     // Fonts
-    out property <string> vazir: "Vazirmatn FD NL";
-    out property <string> fira-sans: "Fira Sans";
-    out property <string> rye: "Rye";
+    out property <string> vazir:            "Vazirmatn FD NL"; // Primary Persian UI font
+    out property <string> fira-sans:        "Fira Sans";       // Latin UI and numeric font
+    out property <string> rye:              "Rye";             // Display and decorative font
 
-    out property <color> bg-primary: #101010;
-    out property <color> bg-secondary: #171717;
-    out property <color> bg-card: #202020;
-    out property <color> bg-hover: #303030;
+    // Surfaces & Backgrounds
+    out property <color> bg-primary:        #000000;
+    out property <color> bg-secondary:      #0A0A0A;
+    out property <color> bg-card:           #121212;
+    out property <color> bg-subtle:         #1A1A1A;
+    out property <color> bg-hover:          #1F1F1F;
+    out property <color> bg-active:         #292929;
 
-    out property <color> border: #383838;
-    out property <color> border-focus: accent;
+    // Borders & Focus Ring
+    out property <color> border:            #242424;
+    out property <color> border-strong:     #2E2E2E;
+    out property <color> border-hover:      #454545;
+    out property <color> border-active:     #878787;
+    out property <color> border-focus:      #52A8FF;
+    out property <color> focus-ring-offset: #0A0A0A;
 
-    out property <color> text-primary: #f5f5f5;
-    out property <color> text-secondary: #b8b8b8;
-    out property <color> text-muted: #969696;
+    // Typography
+    out property <color> text-primary:      #EDEDED;
+    out property <color> text-secondary:    #A1A1A1;
+    out property <color> text-muted:        #8F8F8F;
+    out property <color> text-disabled:     #7D7D7D;
 
-    out property <color> accent: #ffffff;
-    out property <color> accent-hover: #dedede;
-    out property <color> accent-soft: #ffffff18;
+    // Primary Action & Brand Accent
+    out property <color> accent:            #0072F5;
+    out property <color> accent-hover:      #3291FF;
+    out property <color> accent-pressed:    #0062D1;
+    out property <color> accent-soft:       #0F1C2E;
+    out property <color> accent-soft-hover: #10233D;
+    out property <color> text-on-accent:    #FFFFFF;
 
-    out property <color> status-ok: text-muted;
-    out property <color> status-warning: text-secondary;
-    out property <color> status-danger: accent;
+    // Data Visualization & Active Indicators
+    out property <color> chart-blue:        #52A8FF;
 
-    out property <length> radius: 6px;
-    out property <length> radius-sm: 4px;
+    // Status: Success
+    out property <color> status-ok:            #62C174;
+    out property <color> status-ok-solid:      #45A557;
+    out property <color> status-ok-bg:         #0B2212;
+
+    // Status: Warning
+    out property <color> status-warning:       #FF990A; // Warning text and icons
+    out property <color> status-warning-solid: #FFB224; // Solid warning fill for badges/buttons
+    out property <color> status-warning-bg:    #291800; // Tinted warning banner background
+
+    // Status: Danger / Error
+    out property <color> status-danger:        #FF6166; // Error text and icons
+    out property <color> status-danger-solid:  #E5484D; // Solid destructive button/indicator fill
+    out property <color> status-danger-bg:     #2A1314; // Tinted error banner background
+
+    // Corner Radii
+    out property <length> radius:           6px;   // Default component corner radius
+    out property <length> radius-sm:        4px;   // Small elements (tags, checkboxes)
+    out property <length> radius-lg:        8px;   // Large containers (cards, modals)
+    out property <length> radius-pill:      999px; // Full pill shape (badges, switches)
 }
